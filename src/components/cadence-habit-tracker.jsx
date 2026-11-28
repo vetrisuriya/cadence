@@ -556,8 +556,8 @@ export default function CadenceHabitTracker() {
   const [todayStr, setTodayStr] = useState(SSR_FALLBACK_DATE);
   const [greetingText, setGreetingText] = useState('Welcome');
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
-  const [habits, setHabits] = useState(() => createSeedData(SSR_FALLBACK_DATE).habits);
-  const [journal, setJournal] = useState(() => createSeedData(SSR_FALLBACK_DATE).journal);
+  const [habits, setHabits] = useState([]);
+  const [journal, setJournal] = useState({});
 
   // Hydrate client clock, timezone date, and localStorage strictly after mount
   useEffect(() => {
@@ -569,7 +569,7 @@ export default function CadenceHabitTracker() {
 
     try {
       const savedSettings = window.localStorage.getItem(SETTINGS_STORAGE_KEY);
-      if (savedSettings) {
+      if (savedSettings !== null) {
         setSettings({ ...DEFAULT_SETTINGS, ...JSON.parse(savedSettings) });
       }
     } catch {
@@ -580,9 +580,9 @@ export default function CadenceHabitTracker() {
 
     try {
       const rawHabits = window.localStorage.getItem(HABITS_STORAGE_KEY);
-      if (rawHabits) {
+      if (rawHabits !== null) {
         const parsed = JSON.parse(rawHabits);
-        if (Array.isArray(parsed) && parsed.length > 0) {
+        if (Array.isArray(parsed)) {
           setHabits(parsed);
         } else {
           setHabits(seed.habits);
@@ -596,7 +596,7 @@ export default function CadenceHabitTracker() {
 
     try {
       const rawJournal = window.localStorage.getItem(JOURNAL_STORAGE_KEY);
-      if (rawJournal) {
+      if (rawJournal !== null) {
         setJournal(JSON.parse(rawJournal));
       } else {
         setJournal(seed.journal);
@@ -1242,7 +1242,7 @@ export default function CadenceHabitTracker() {
       try {
         const parsed = JSON.parse(ev.target.result);
         const importedHabits = Array.isArray(parsed) ? parsed : parsed?.habits;
-        if (!Array.isArray(importedHabits) || importedHabits.length === 0) {
+        if (!Array.isArray(importedHabits)) {
           throw new Error('Invalid');
         }
         setHabits(importedHabits);
@@ -1598,8 +1598,14 @@ export default function CadenceHabitTracker() {
             {/* Time-of-Day Grouped Habit Cards */}
             {filteredHabits.length === 0 ? (
               <div style={cardStyle} className="rounded-2xl border p-10 text-center">
-                <p className="text-sm font-semibold">No habits match your current filter.</p>
-                <p className="mt-1 text-xs opacity-65">Try switching categories or create a new habit to get started.</p>
+                <p className="text-sm font-semibold">
+                  {activeHabits.length === 0 ? 'No habits yet.' : 'No habits match your current filter.'}
+                </p>
+                <p className="mt-1 text-xs opacity-65">
+                  {activeHabits.length === 0
+                    ? 'Your slate is clean. Create your first habit to begin tracking.'
+                    : 'Try switching categories or create a new habit to get started.'}
+                </p>
                 <button
                   type="button"
                   onClick={openAddModal}
@@ -2437,7 +2443,7 @@ export default function CadenceHabitTracker() {
                 style={{ backgroundColor: accent.softBg, color: accent.softText, borderColor: accent.border }}
                 className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold"
               >
-                <Sparkles className="h-3.5 w-3.5" /> Methodology
+                <Sparkles className="h-3.5 w-3.5" /> Methodology &amp; AEO Guide
               </span>
               <h1 className="mt-3 text-xl font-bold tracking-tight">
                 How Cadence Turns Daily Intentions Into Automatic Routines
