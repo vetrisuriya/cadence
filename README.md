@@ -8,7 +8,7 @@
 
 **Cadence** is a fast, 100% free, local-first Daily Habit Tracker built with Next.js, Tailwind CSS, and a clean shadcn/ui-inspired aesthetic. Designed for desktop and mobile (PWA), it helps you turn daily intentions into lasting routines—without accounts, subscriptions, or cloud tracking.
 
-> **Live Demo:** `[Add your Vercel URL here]`
+> **Live Demo:** https://cadence-habits-tracker.vercel.app/
 
 ---
 
@@ -52,36 +52,6 @@
 - **Charts:** Recharts
 - **Storage:** Local-First Browser Storage (`localStorage` + JSON Export/Import)
 - **Hosting:** Vercel
-
----
-
-## Getting Started Locally
-
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/YOUR_USERNAME/cadence-habits.git
-   cd cadence-habits
-   ```
-
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
-
-3. **Start the development server:**
-   ```bash
-   npm run dev
-   ```
-
-4. Open [http://localhost:3000](http://localhost:3000) in your browser.
-
----
-
-## Deploy on Vercel
-
-1. Push this repository to your GitHub account.
-2. Go to [vercel.com/new](https://vercel.com/new) and import `cadence-habits`.
-3. Keep the default Next.js build settings and click **Deploy**.
 
 ---
 
